@@ -1,0 +1,8 @@
+# Modeli yeniden eğitmek (python train.py) ve testleri çalıştırmak için ek paketler.
+-r requirements.txt
+scikit-learn==1.8.0
+imbalanced-learn==0.14.1
+joblib==1.5.3
+pytest==9.2.0
+coverage==7.18.0
+pyflakes==4.1.0

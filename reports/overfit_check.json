@@ -1,0 +1,205 @@
+{
+ "protocol": "train FY<=2014 (purged) -> test FY2015-2018, 1-year horizon",
+ "market_dynamic": {
+  "rounds": 196,
+  "1_gap": {
+   "train_in_sample": {
+    "auc": 0.9282,
+    "pr_auc": 0.2215,
+    "events": 457,
+    "n": 62896
+   },
+   "backtest_2005_2014": {
+    "auc": 0.8595,
+    "pr_auc": 0.0992
+   },
+   "test_2015_2018": {
+    "auc": 0.9264,
+    "pr_auc": 0.1824,
+    "events": 119,
+    "n": 12282
+   }
+  },
+  "2_label_permutation": {
+   "runs": 20,
+   "null_auc_mean": 0.5611,
+   "null_auc_p5_p95": [
+    0.3974,
+    0.7299
+   ],
+   "null_auc_max": 0.7641,
+   "real_auc": 0.9264,
+   "p_value": 0.047619047619047616
+  },
+  "2b_unsupervised_anomaly_auc": 0.7631,
+  "3_company_holdout": {
+   "train_half_A_test_half_B": {
+    "auc": 0.9226,
+    "pr_auc": 0.3249,
+    "events": 47,
+    "n": 6096
+   },
+   "train_all_test_half_B": {
+    "auc": 0.9222,
+    "pr_auc": 0.2384,
+    "events": 47,
+    "n": 6096
+   },
+   "companies_in_both": 0
+  },
+  "4_seen_vs_unseen": {
+   "seen_in_training": {
+    "auc": 0.9274,
+    "pr_auc": 0.1952,
+    "events": 108,
+    "n": 10302
+   },
+   "new_companies": {
+    "auc": 0.9236,
+    "pr_auc": 0.0927,
+    "events": 11,
+    "n": 1980
+   },
+   "share_new_rows": 0.1612
+  },
+  "6_by_year": {
+   "2015": {
+    "auc": 0.9427,
+    "pr_auc": 0.2933,
+    "events": 33,
+    "n": 3354
+   },
+   "2016": {
+    "auc": 0.886,
+    "pr_auc": 0.1361,
+    "events": 29,
+    "n": 3191
+   },
+   "2017": {
+    "auc": 0.9411,
+    "pr_auc": 0.1088,
+    "events": 21,
+    "n": 3014
+   },
+   "2018": {
+    "auc": 0.9361,
+    "pr_auc": 0.2467,
+    "events": 36,
+    "n": 2723
+   }
+  },
+  "7_trained_to_2010": {
+   "auc": 0.9125,
+   "pr_auc": 0.131,
+   "events": 119,
+   "n": 12282
+  }
+ },
+ "book_static": {
+  "rounds": 151,
+  "1_gap": {
+   "train_in_sample": {
+    "auc": 0.9047,
+    "pr_auc": 0.1477,
+    "events": 457,
+    "n": 62896
+   },
+   "backtest_2005_2014": {
+    "auc": 0.8328,
+    "pr_auc": 0.0679
+   },
+   "test_2015_2018": {
+    "auc": 0.897,
+    "pr_auc": 0.1575,
+    "events": 119,
+    "n": 12282
+   }
+  },
+  "2_label_permutation": {
+   "runs": 20,
+   "null_auc_mean": 0.5553,
+   "null_auc_p5_p95": [
+    0.4199,
+    0.6674
+   ],
+   "null_auc_max": 0.756,
+   "real_auc": 0.897,
+   "p_value": 0.047619047619047616
+  },
+  "2b_unsupervised_anomaly_auc": 0.7348,
+  "3_company_holdout": {
+   "train_half_A_test_half_B": {
+    "auc": 0.8993,
+    "pr_auc": 0.2804,
+    "events": 47,
+    "n": 6096
+   },
+   "train_all_test_half_B": {
+    "auc": 0.9029,
+    "pr_auc": 0.2032,
+    "events": 47,
+    "n": 6096
+   },
+   "companies_in_both": 0
+  },
+  "4_seen_vs_unseen": {
+   "seen_in_training": {
+    "auc": 0.8995,
+    "pr_auc": 0.1773,
+    "events": 108,
+    "n": 10302
+   },
+   "new_companies": {
+    "auc": 0.9192,
+    "pr_auc": 0.0353,
+    "events": 11,
+    "n": 1980
+   },
+   "share_new_rows": 0.1612
+  },
+  "6_by_year": {
+   "2015": {
+    "auc": 0.9161,
+    "pr_auc": 0.2635,
+    "events": 33,
+    "n": 3354
+   },
+   "2016": {
+    "auc": 0.8423,
+    "pr_auc": 0.0686,
+    "events": 29,
+    "n": 3191
+   },
+   "2017": {
+    "auc": 0.9454,
+    "pr_auc": 0.1461,
+    "events": 21,
+    "n": 3014
+   },
+   "2018": {
+    "auc": 0.8952,
+    "pr_auc": 0.1856,
+    "events": 36,
+    "n": 2723
+   }
+  },
+  "7_trained_to_2010": {
+   "auc": 0.8796,
+   "pr_auc": 0.0899,
+   "events": 119,
+   "n": 12282
+  }
+ },
+ "5_single_feature_auc_top": {
+  "mve_tl": 0.8718,
+  "mv_ta": 0.8331,
+  "zmijewski": 0.8178,
+  "mv_change": 0.8113,
+  "tl_ta": 0.7963,
+  "altman_z": 0.7942,
+  "roa": 0.7759,
+  "net_margin": 0.7595
+ },
+ "seconds": 78,
+ "generated": "2026-12-15"
+}

@@ -1,0 +1,866 @@
+{
+ "protocol": "train FY<=2014 (purged) -> test FY2015-2018; rows routed like the app",
+ "test_rows": {
+  "h1": 12282,
+  "h2": 9559,
+  "h3": 6545
+ },
+ "1_reproducibility": {
+  "market_dynamic": {
+   "card_auc": 0.9264,
+   "rerun_auc": 0.9264,
+   "identical": true
+  },
+  "market_static": {
+   "card_auc": 0.9272,
+   "rerun_auc": 0.9272,
+   "identical": true
+  },
+  "book_dynamic": {
+   "card_auc": 0.8925,
+   "rerun_auc": 0.8925,
+   "identical": true
+  },
+  "book_static": {
+   "card_auc": 0.897,
+   "rerun_auc": 0.897,
+   "identical": true
+  }
+ },
+ "routing_share": {
+  "market_dynamic": 0.9512,
+  "market_static": 0.0488
+ },
+ "2_app_performance": {
+  "h1": {
+   "ranking": {
+    "n": 12282,
+    "events": 119,
+    "auc": 0.9265,
+    "pr_auc": 0.1855,
+    "gini": 0.853,
+    "ks": 0.7231,
+    "top1pct": {
+     "recall": 0.2689,
+     "precision": 0.2602,
+     "lift": 26.8514
+    },
+    "top2pct": {
+     "recall": 0.4118,
+     "precision": 0.1992,
+     "lift": 20.5581
+    },
+    "top5pct": {
+     "recall": 0.6303,
+     "precision": 0.1221,
+     "lift": 12.6071
+    },
+    "top10pct": {
+     "recall": 0.7983,
+     "precision": 0.0774,
+     "lift": 7.9845
+    },
+    "top20pct": {
+     "recall": 0.8908,
+     "precision": 0.0432,
+     "lift": 4.4545
+    }
+   },
+   "calibration": {
+    "brier": 0.0089,
+    "brier_skill": 0.0746,
+    "log_loss": 0.0393,
+    "mean_pd": 0.0085,
+    "event_rate": 0.0097,
+    "observed_to_expected": 1.1388,
+    "ece": 0.00561,
+    "calibration_slope": 1.6299,
+    "calibration_intercept": 2.4093,
+    "hosmer_lemeshow_chi2": 51.1929,
+    "hosmer_lemeshow_p": 0.0
+   },
+   "at_f1_threshold": {
+    "tp": 67,
+    "fp": 408,
+    "fn": 52,
+    "tn": 11755,
+    "alarm_rate": 0.0387,
+    "accuracy": 0.9625,
+    "balanced_accuracy": 0.7647,
+    "precision": 0.1411,
+    "recall": 0.563,
+    "specificity": 0.9665,
+    "npv": 0.9956,
+    "f1": 0.2256,
+    "f2": 0.3523,
+    "mcc": 0.269,
+    "cohen_kappa": 0.2134,
+    "lift": 14.5581
+   },
+   "at_f2_threshold": {
+    "tp": 89,
+    "fp": 885,
+    "fn": 30,
+    "tn": 11278,
+    "alarm_rate": 0.0793,
+    "accuracy": 0.9255,
+    "balanced_accuracy": 0.8376,
+    "precision": 0.0914,
+    "recall": 0.7479,
+    "specificity": 0.9272,
+    "npv": 0.9973,
+    "f1": 0.1629,
+    "f2": 0.3069,
+    "mcc": 0.2447,
+    "cohen_kappa": 0.1481,
+    "lift": 9.4309
+   },
+   "bootstrap_ci95": {
+    "auc": [
+     0.9032,
+     0.9499
+    ],
+    "pr_auc": [
+     0.1389,
+     0.2522
+    ],
+    "brier": [
+     0.0087,
+     0.009
+    ],
+    "recall": [
+     0.4706,
+     0.6555
+    ],
+    "precision": [
+     0.1183,
+     0.1652
+    ],
+    "f1": [
+     0.1891,
+     0.2617
+    ]
+   },
+   "calibration_by_grade": [
+    {
+     "grade": "AA",
+     "n": 1295,
+     "events": 0,
+     "realized": 0.0,
+     "mean_pd": 0.0007999999797903001
+    },
+    {
+     "grade": "A",
+     "n": 3697,
+     "events": 2,
+     "realized": 0.00054,
+     "mean_pd": 0.0016499999910593033
+    },
+    {
+     "grade": "BBB",
+     "n": 2622,
+     "events": 4,
+     "realized": 0.00153,
+     "mean_pd": 0.0035600000992417336
+    },
+    {
+     "grade": "BB",
+     "n": 2929,
+     "events": 12,
+     "realized": 0.0041,
+     "mean_pd": 0.008829999715089798
+    },
+    {
+     "grade": "B",
+     "n": 1416,
+     "events": 43,
+     "realized": 0.03037,
+     "mean_pd": 0.0257399994879961
+    },
+    {
+     "grade": "CCC",
+     "n": 306,
+     "events": 53,
+     "realized": 0.1732,
+     "mean_pd": 0.0737600028514862
+    },
+    {
+     "grade": "CC-C",
+     "n": 17,
+     "events": 5,
+     "realized": 0.29412,
+     "mean_pd": 0.18526999652385712
+    }
+   ]
+  },
+  "h2": {
+   "ranking": {
+    "n": 9559,
+    "events": 166,
+    "auc": 0.8941,
+    "pr_auc": 0.1971,
+    "gini": 0.7882,
+    "ks": 0.6495,
+    "top1pct": {
+     "recall": 0.1928,
+     "precision": 0.3333,
+     "lift": 19.1948
+    },
+    "top2pct": {
+     "recall": 0.3012,
+     "precision": 0.2618,
+     "lift": 15.0744
+    },
+    "top5pct": {
+     "recall": 0.5241,
+     "precision": 0.182,
+     "lift": 10.4808
+    },
+    "top10pct": {
+     "recall": 0.6747,
+     "precision": 0.1172,
+     "lift": 6.7463
+    },
+    "top20pct": {
+     "recall": 0.8193,
+     "precision": 0.0711,
+     "lift": 4.096
+    }
+   },
+   "calibration": {
+    "brier": 0.0155,
+    "brier_skill": 0.0899,
+    "log_loss": 0.0655,
+    "mean_pd": 0.0153,
+    "event_rate": 0.0174,
+    "observed_to_expected": 1.132,
+    "ece": 0.00594,
+    "calibration_slope": 1.3757,
+    "calibration_intercept": 1.3319,
+    "hosmer_lemeshow_chi2": 29.2265,
+    "hosmer_lemeshow_p": 0.0003
+   },
+   "at_f1_threshold": {
+    "tp": 93,
+    "fp": 591,
+    "fn": 73,
+    "tn": 8802,
+    "alarm_rate": 0.0716,
+    "accuracy": 0.9305,
+    "balanced_accuracy": 0.7487,
+    "precision": 0.136,
+    "recall": 0.5602,
+    "specificity": 0.9371,
+    "npv": 0.9918,
+    "f1": 0.2188,
+    "f2": 0.345,
+    "mcc": 0.252,
+    "cohen_kappa": 0.1964,
+    "lift": 7.8294
+   },
+   "at_f2_threshold": {
+    "tp": 129,
+    "fp": 1329,
+    "fn": 37,
+    "tn": 8064,
+    "alarm_rate": 0.1525,
+    "accuracy": 0.8571,
+    "balanced_accuracy": 0.8178,
+    "precision": 0.0885,
+    "recall": 0.7771,
+    "specificity": 0.8585,
+    "npv": 0.9954,
+    "f1": 0.1589,
+    "f2": 0.304,
+    "mcc": 0.2309,
+    "cohen_kappa": 0.1318,
+    "lift": 5.0949
+   }
+  },
+  "h3": {
+   "ranking": {
+    "n": 6545,
+    "events": 163,
+    "auc": 0.8565,
+    "pr_auc": 0.2035,
+    "gini": 0.713,
+    "ks": 0.5549,
+    "top1pct": {
+     "recall": 0.1411,
+     "precision": 0.3538,
+     "lift": 14.2081
+    },
+    "top2pct": {
+     "recall": 0.2577,
+     "precision": 0.3206,
+     "lift": 12.8736
+    },
+    "top5pct": {
+     "recall": 0.4601,
+     "precision": 0.2294,
+     "lift": 9.2095
+    },
+    "top10pct": {
+     "recall": 0.5828,
+     "precision": 0.1453,
+     "lift": 5.8327
+    },
+    "top20pct": {
+     "recall": 0.7301,
+     "precision": 0.0909,
+     "lift": 3.6503
+    }
+   },
+   "calibration": {
+    "brier": 0.0221,
+    "brier_skill": 0.0913,
+    "log_loss": 0.0917,
+    "mean_pd": 0.0221,
+    "event_rate": 0.0249,
+    "observed_to_expected": 1.1249,
+    "ece": 0.00668,
+    "calibration_slope": 1.2576,
+    "calibration_intercept": 0.9012,
+    "hosmer_lemeshow_chi2": 18.065,
+    "hosmer_lemeshow_p": 0.0207
+   },
+   "at_f1_threshold": {
+    "tp": 93,
+    "fp": 535,
+    "fn": 70,
+    "tn": 5847,
+    "alarm_rate": 0.096,
+    "accuracy": 0.9076,
+    "balanced_accuracy": 0.7434,
+    "precision": 0.1481,
+    "recall": 0.5706,
+    "specificity": 0.9162,
+    "npv": 0.9882,
+    "f1": 0.2351,
+    "f2": 0.3633,
+    "mcc": 0.2575,
+    "cohen_kappa": 0.2037,
+    "lift": 5.9463
+   },
+   "at_f2_threshold": {
+    "tp": 130,
+    "fp": 1841,
+    "fn": 33,
+    "tn": 4541,
+    "alarm_rate": 0.3011,
+    "accuracy": 0.7137,
+    "balanced_accuracy": 0.7545,
+    "precision": 0.066,
+    "recall": 0.7975,
+    "specificity": 0.7115,
+    "npv": 0.9928,
+    "f1": 0.1218,
+    "f2": 0.2478,
+    "mcc": 0.1729,
+    "cohen_kappa": 0.0795,
+    "lift": 2.6484
+   }
+  }
+ },
+ "4_baselines": {
+  "Herkes hayatta (naif)": {
+   "accuracy": 0.9903,
+   "recall": 0.0,
+   "f1": 0.0,
+   "auc": 0.5
+  },
+  "Altman Z (1968)": {
+   "auc": 0.7942,
+   "pr_auc": 0.0264,
+   "delong_vs_app": {
+    "auc_app": 0.9265,
+    "auc_other": 0.7942,
+    "diff": 0.1323,
+    "ci95": [
+     0.1042,
+     0.1604
+    ],
+    "z": 9.23,
+    "p_value": 2.79e-20
+   },
+   "pr_auc_diff_vs_app": {
+    "diff": 0.1592,
+    "ci95": [
+     0.1128,
+     0.2258
+    ],
+    "p_value": 0.001
+   }
+  },
+  "Altman Z'' (1995)": {
+   "auc": 0.7723,
+   "pr_auc": 0.0241,
+   "delong_vs_app": {
+    "auc_app": 0.9265,
+    "auc_other": 0.7723,
+    "diff": 0.1542,
+    "ci95": [
+     0.1258,
+     0.1826
+    ],
+    "z": 10.62,
+    "p_value": 2.29e-26
+   },
+   "pr_auc_diff_vs_app": {
+    "diff": 0.1615,
+    "ci95": [
+     0.1105,
+     0.2315
+    ],
+    "p_value": 0.001
+   }
+  },
+  "Zmijewski (1984)": {
+   "auc": 0.8184,
+   "pr_auc": 0.0321,
+   "delong_vs_app": {
+    "auc_app": 0.9265,
+    "auc_other": 0.8184,
+    "diff": 0.1081,
+    "ci95": [
+     0.0836,
+     0.1325
+    ],
+    "z": 8.67,
+    "p_value": 4.49e-18
+   },
+   "pr_auc_diff_vs_app": {
+    "diff": 0.1534,
+    "ci95": [
+     0.1073,
+     0.216
+    ],
+    "p_value": 0.001
+   }
+  },
+  "Eski uygulama tarifi": {
+   "auc": 0.8697,
+   "pr_auc": 0.1228,
+   "delong_vs_app": {
+    "auc_app": 0.9265,
+    "auc_other": 0.8697,
+    "diff": 0.0568,
+    "ci95": [
+     0.03,
+     0.0835
+    ],
+    "z": 4.16,
+    "p_value": 3.16e-05
+   },
+   "pr_auc_diff_vs_app": {
+    "diff": 0.0628,
+    "ci95": [
+     0.0003,
+     0.1279
+    ],
+    "p_value": 0.05
+   },
+   "brier": 0.1998,
+   "at_its_0.40_threshold": {
+    "tp": 112,
+    "fp": 6079,
+    "fn": 7,
+    "tn": 6084,
+    "alarm_rate": 0.5041,
+    "accuracy": 0.5045,
+    "balanced_accuracy": 0.7207,
+    "precision": 0.0181,
+    "recall": 0.9412,
+    "specificity": 0.5002,
+    "npv": 0.9989,
+    "f1": 0.0355,
+    "f2": 0.084,
+    "mcc": 0.0865,
+    "cohen_kappa": 0.0168,
+    "lift": 1.8672
+   }
+  },
+  "Lojistik regresyon (aynı 41 oran)": {
+   "auc": 0.8945,
+   "pr_auc": 0.1609,
+   "delong_vs_app": {
+    "auc_app": 0.9265,
+    "auc_other": 0.8945,
+    "diff": 0.032,
+    "ci95": [
+     0.0126,
+     0.0514
+    ],
+    "z": 3.24,
+    "p_value": 0.00121
+   },
+   "pr_auc_diff_vs_app": {
+    "diff": 0.0246,
+    "ci95": [
+     -0.0321,
+     0.0889
+    ],
+    "p_value": 0.414
+   },
+   "brier": 0.0089
+  }
+ },
+ "5_subgroups": {
+  "year": {
+   "2015": {
+    "n": 3354,
+    "events": 33,
+    "event_rate": 0.0098,
+    "mean_pd": 0.0091,
+    "auc": 0.9398,
+    "pr_auc": 0.2829,
+    "alarm_rate": 0.0456,
+    "recall": 0.697,
+    "precision": 0.1503
+   },
+   "2016": {
+    "n": 3191,
+    "events": 29,
+    "event_rate": 0.0091,
+    "mean_pd": 0.0084,
+    "auc": 0.8868,
+    "pr_auc": 0.1416,
+    "alarm_rate": 0.0345,
+    "recall": 0.5517,
+    "precision": 0.1455
+   },
+   "2017": {
+    "n": 3014,
+    "events": 21,
+    "event_rate": 0.007,
+    "mean_pd": 0.0079,
+    "auc": 0.9484,
+    "pr_auc": 0.1245,
+    "alarm_rate": 0.0348,
+    "recall": 0.4286,
+    "precision": 0.0857
+   },
+   "2018": {
+    "n": 2723,
+    "events": 36,
+    "event_rate": 0.0132,
+    "mean_pd": 0.0085,
+    "auc": 0.9343,
+    "pr_auc": 0.2454,
+    "alarm_rate": 0.0393,
+    "recall": 0.5278,
+    "precision": 0.1776
+   }
+  },
+  "size_quartile": {
+   "Q1 (en küçük)": {
+    "n": 3071,
+    "events": 27,
+    "event_rate": 0.0088,
+    "mean_pd": 0.0139,
+    "auc": 0.75,
+    "pr_auc": 0.027,
+    "alarm_rate": 0.0681,
+    "recall": 0.1481,
+    "precision": 0.0191
+   },
+   "Q2": {
+    "n": 3070,
+    "events": 36,
+    "event_rate": 0.0117,
+    "mean_pd": 0.0093,
+    "auc": 0.9509,
+    "pr_auc": 0.265,
+    "alarm_rate": 0.0463,
+    "recall": 0.7222,
+    "precision": 0.1831
+   },
+   "Q3": {
+    "n": 3070,
+    "events": 35,
+    "event_rate": 0.0114,
+    "mean_pd": 0.0063,
+    "auc": 0.965,
+    "pr_auc": 0.399,
+    "alarm_rate": 0.0267,
+    "recall": 0.6571,
+    "precision": 0.2805
+   },
+   "Q4 (en büyük)": {
+    "n": 3071,
+    "events": 21,
+    "event_rate": 0.0068,
+    "mean_pd": 0.0046,
+    "auc": 0.9705,
+    "pr_auc": 0.5052,
+    "alarm_rate": 0.0137,
+    "recall": 0.6667,
+    "precision": 0.3333
+   }
+  },
+  "profit": {
+   "kâr": {
+    "n": 6735,
+    "events": 10,
+    "event_rate": 0.0015,
+    "mean_pd": 0.0033,
+    "auc": 0.8786,
+    "pr_auc": 0.1343,
+    "alarm_rate": 0.0022,
+    "recall": 0.2,
+    "precision": 0.1333
+   },
+   "zarar": {
+    "n": 5547,
+    "events": 109,
+    "event_rate": 0.0197,
+    "mean_pd": 0.0148,
+    "auc": 0.8917,
+    "pr_auc": 0.1934,
+    "alarm_rate": 0.0829,
+    "recall": 0.5963,
+    "precision": 0.1413
+   }
+  },
+  "previous_year": {
+   "yok (statik model)": {
+    "n": 599,
+    "events": 3,
+    "event_rate": 0.005,
+    "mean_pd": 0.0095,
+    "alarm_rate": 0.0584,
+    "recall": 0.6667,
+    "precision": 0.0571
+   },
+   "var (dinamik model)": {
+    "n": 11683,
+    "events": 116,
+    "event_rate": 0.0099,
+    "mean_pd": 0.0085,
+    "auc": 0.9266,
+    "pr_auc": 0.1856,
+    "alarm_rate": 0.0377,
+    "recall": 0.5603,
+    "precision": 0.1477
+   }
+  }
+ },
+ "6_horizon_monotone_share": {
+  "market_dynamic": 1.0,
+  "market_static": 1.0,
+  "book_dynamic": 1.0,
+  "book_static": 1.0
+ },
+ "7_train_serve_skew": {
+  "features_checked": 42,
+  "rows": 12282,
+  "identical_share": 1.0,
+  "max_abs_pd_diff": 0.0
+ },
+ "8_stability": {
+  "seeds": {
+   "runs": [
+    {
+     "auc": 0.9244,
+     "pr_auc": 0.1772
+    },
+    {
+     "auc": 0.9243,
+     "pr_auc": 0.1875
+    },
+    {
+     "auc": 0.9242,
+     "pr_auc": 0.1772
+    },
+    {
+     "auc": 0.9244,
+     "pr_auc": 0.1833
+    },
+    {
+     "auc": 0.9235,
+     "pr_auc": 0.1731
+    }
+   ],
+   "auc_mean": 0.9242,
+   "auc_std": 0.0004,
+   "pr_auc_mean": 0.1797,
+   "pr_auc_std": 0.0057
+  },
+  "learning_curve": [
+   {
+    "auc": 0.8842,
+    "pr_auc": 0.0838,
+    "share_of_companies": 10,
+    "train_rows": 18655
+   },
+   {
+    "auc": 0.9116,
+    "pr_auc": 0.1641,
+    "share_of_companies": 25,
+    "train_rows": 44337
+   },
+   {
+    "auc": 0.9168,
+    "pr_auc": 0.1934,
+    "share_of_companies": 50,
+    "train_rows": 89401
+   },
+   {
+    "auc": 0.9264,
+    "pr_auc": 0.1824,
+    "share_of_companies": 100,
+    "train_rows": 178235
+   }
+  ],
+  "ablation": {
+   "tam model": {
+    "auc": 0.9264,
+    "pr_auc": 0.1824
+   },
+   "klasik skorlar (Altman, Zmijewski) çıkarılınca": {
+    "auc": 0.9265,
+    "pr_auc": 0.2003
+   },
+   "trend göstergeleri çıkarılınca (statik)": {
+    "auc": 0.9271,
+    "pr_auc": 0.2125
+   },
+   "piyasa değeri çıkarılınca (muhasebe)": {
+    "auc": 0.8931,
+    "pr_auc": 0.1456
+   }
+  }
+ },
+ "10_recalibration_experiment": [
+  {
+   "horizon": 1,
+   "backtest_observed_to_expected": 1.7082,
+   "before_brier": 0.0089,
+   "before_log_loss": 0.0394,
+   "before_ece": 0.00566,
+   "before_observed_to_expected": 1.1776,
+   "before_calibration_slope": 1.5974,
+   "before_hosmer_lemeshow_p": 0.0,
+   "after_brier": 0.0087,
+   "after_log_loss": 0.0392,
+   "after_ece": 0.00533,
+   "after_observed_to_expected": 0.6452,
+   "after_calibration_slope": 1.3112,
+   "after_hosmer_lemeshow_p": 0.0
+  },
+  {
+   "horizon": 2,
+   "backtest_observed_to_expected": 1.9136,
+   "before_brier": 0.0156,
+   "before_log_loss": 0.0656,
+   "before_ece": 0.00552,
+   "before_observed_to_expected": 1.1741,
+   "before_calibration_slope": 1.3544,
+   "before_hosmer_lemeshow_p": 0.0002,
+   "after_brier": 0.0154,
+   "after_log_loss": 0.0682,
+   "after_ece": 0.00996,
+   "after_observed_to_expected": 0.6356,
+   "after_calibration_slope": 1.4478,
+   "after_hosmer_lemeshow_p": 0.0
+  },
+  {
+   "horizon": 3,
+   "backtest_observed_to_expected": 2.0243,
+   "before_brier": 0.0221,
+   "before_log_loss": 0.0919,
+   "before_ece": 0.00702,
+   "before_observed_to_expected": 1.1637,
+   "before_calibration_slope": 1.2329,
+   "before_hosmer_lemeshow_p": 0.0066,
+   "after_brier": 0.0222,
+   "after_log_loss": 0.097,
+   "after_ece": 0.01521,
+   "after_observed_to_expected": 0.6281,
+   "after_calibration_slope": 1.5352,
+   "after_hosmer_lemeshow_p": 0.0
+  }
+ ],
+ "11_stress_scenarios": [
+  {
+   "scenario": "Hafif resesyon",
+   "companies": 3000,
+   "mean_pd_before": 0.0084,
+   "mean_pd_after": 0.0111,
+   "share_up": 0.952,
+   "share_down": 0.0363,
+   "median_change_bp": 8.9
+  },
+  {
+   "scenario": "Ağır resesyon (2008 benzeri)",
+   "companies": 3000,
+   "mean_pd_before": 0.0084,
+   "mean_pd_after": 0.0172,
+   "share_up": 0.981,
+   "share_down": 0.019,
+   "median_change_bp": 43.4
+  },
+  {
+   "scenario": "Borçla büyüme / kaldıraç artışı",
+   "companies": 3000,
+   "mean_pd_before": 0.0084,
+   "mean_pd_after": 0.0087,
+   "share_up": 0.588,
+   "share_down": 0.4047,
+   "median_change_bp": 0.6
+  },
+  {
+   "scenario": "Talep çöküşü (pandemi benzeri)",
+   "companies": 3000,
+   "mean_pd_before": 0.0084,
+   "mean_pd_after": 0.0194,
+   "share_up": 0.9797,
+   "share_down": 0.02,
+   "median_change_bp": 58.5
+  },
+  {
+   "scenario": "Yalnızca borç +%30 (faizli, nakit olarak)",
+   "companies": 3000,
+   "mean_pd_before": 0.0084,
+   "mean_pd_after": 0.0091,
+   "share_up": 0.675,
+   "share_down": 0.3173,
+   "median_change_bp": 1.4
+  },
+  {
+   "scenario": "Yalnızca borç -%30 (nakitle geri ödeme)",
+   "companies": 3000,
+   "mean_pd_before": 0.0084,
+   "mean_pd_after": 0.0087,
+   "share_up": 0.4283,
+   "share_down": 0.287,
+   "median_change_bp": 0.0
+  }
+ ],
+ "9_speed": {
+  "model_load_s": 0.081,
+  "single_prediction_ms_median": 104.04,
+  "single_prediction_ms_p95": 106.52,
+  "explanation_ms_median": 92.22,
+  "batch_10000_rows_s": 0.25,
+  "batch_rows_per_s": 39613,
+  "sec_live_download_and_parse": [
+   {
+    "ticker": "AAPL",
+    "seconds": 0.83,
+    "mb": 4.3
+   },
+   {
+    "ticker": "F",
+    "seconds": 0.92,
+    "mb": 4.2
+   },
+   {
+    "ticker": "KO",
+    "seconds": 1.32,
+    "mb": 5.8
+   }
+  ]
+ },
+ "runtime_s": 125
+}

@@ -1,6 +1,11 @@
-streamlit
-xgboost
-scikit-learn
-pandas
-numpy
-joblib
+# Uygulama (streamlit run app.py) için gereken paketler — sürümler sabitlendi.
+streamlit==1.57.0
+xgboost==3.2.0
+pandas==3.0.3
+numpy==2.4.4
+scipy==1.17.1
+requests==2.33.1
+altair==6.1.0
+yfinance==1.8.0
+xlsxwriter==3.3.6
+openpyxl==3.1.5
