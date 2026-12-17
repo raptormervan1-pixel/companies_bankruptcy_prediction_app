@@ -34,15 +34,20 @@ def _configured_user_agent() -> tuple[str | None, str]:
     source is "env" (environment variable), "secrets" (Streamlit secret), "secrets_error"
     (a secrets file exists but is not valid TOML, e.g. a value without quotes) or "default"
     (nothing set, DEFAULT_UA is used)."""
-    ua = str(os.environ.get("SEC_USER_AGENT") or "").strip()
-    if ua:
-        return ua, "env"
+    env = str(os.environ.get("SEC_USER_AGENT") or "").strip()
+    broken = False
     try:
         import streamlit as st
-        ua = str(st.secrets.get("SEC_USER_AGENT") or "").strip()  # type: ignore[attr-defined]
+        secret = str(st.secrets.get("SEC_USER_AGENT") or "").strip()  # type: ignore[attr-defined]
     except Exception as e:  # no secrets file at all (no cause), or a file that failed to parse (cause set)
-        return None, "secrets_error" if e.__cause__ is not None else "default"
-    return (ua, "secrets") if ua else (None, "default")
+        secret, broken = "", e.__cause__ is not None
+    if env:
+        # Streamlit copies top-level secrets into os.environ when it loads them, so an environment
+        # value equal to the secret is the secret itself.
+        return env, "secrets" if env == secret else "env"
+    if secret:
+        return secret, "secrets"
+    return None, "secrets_error" if broken else "default"
 
 
 def user_agent() -> str:

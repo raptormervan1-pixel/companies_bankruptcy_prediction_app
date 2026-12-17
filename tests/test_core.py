@@ -278,5 +278,7 @@ def test_sec_contact_source_is_reported_without_the_value(monkeypatch):
     assert sec.user_agent_source() == "default"
     monkeypatch.setattr(st, "secrets", {"SEC_USER_AGENT": " Uni Lab lab@uni.edu "})
     assert sec.user_agent_source() == "secrets" and sec.user_agent() == "Uni Lab lab@uni.edu"
-    monkeypatch.setenv("SEC_USER_AGENT", "Env Lab env@uni.edu")  # the environment variable wins
+    monkeypatch.setenv("SEC_USER_AGENT", "Uni Lab lab@uni.edu")  # Streamlit copies secrets into os.environ
+    assert sec.user_agent_source() == "secrets"
+    monkeypatch.setenv("SEC_USER_AGENT", "Env Lab env@uni.edu")  # a different environment variable wins
     assert sec.user_agent_source() == "env" and sec.user_agent() == "Env Lab env@uni.edu"
