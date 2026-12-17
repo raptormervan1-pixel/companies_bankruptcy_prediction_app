@@ -1213,3 +1213,17 @@ with tab_model:
     with st.expander("📘 Metodoloji ve eski uygulamada düzeltilen sorunlar", expanded=False):
         report = ROOT / "reports" / "MODEL_RAPORU.md"
         st.markdown(md(report.read_text(encoding="utf-8")) if report.exists() else "Rapor bulunamadı.")
+
+    st.markdown("#### Veri bağlantısı")
+    ua_src = sec.user_agent_source()
+    if ua_src in ("secrets", "env"):
+        where = "Streamlit secrets" if ua_src == "secrets" else "ortam değişkeni"
+        st.caption(f"✅ SEC EDGAR iletişim bilgisi tanımlı ({where}). Canlı analiz istekleri bu bilgiyle "
+                   "gönderiliyor; değerin kendisi burada gösterilmez.")
+    elif ua_src == "secrets_error":
+        st.warning("Secrets ayarı okunamadı (biçim hatası), bu yüzden SEC isteklerinde varsayılan iletişim "
+                   "bilgisi kullanılıyor. Değeri tırnak içinde yazın: "
+                   '`SEC_USER_AGENT = "Ad Soyad eposta@adres.com"`')
+    else:
+        st.caption("ℹ️ SEC EDGAR iletişim bilgisi tanımlı değil; varsayılan bilgi kullanılıyor. SEC otomatik "
+                   "istemcilerden iletişim bilgisi istediği için `SEC_USER_AGENT` secret'ını eklemeniz önerilir.")

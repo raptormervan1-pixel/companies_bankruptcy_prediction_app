@@ -28,15 +28,30 @@ SUBMISSIONS_BASE = "https://data.sec.gov/submissions/"
 ANNUAL_FORMS = {"10-K", "10-K/A", "10-KT", "10-K405"}
 
 
+def _configured_user_agent() -> tuple[str | None, str]:
+    """The User-Agent the operator set, and where it came from.
+
+    source is "env" (environment variable), "secrets" (Streamlit secret), "secrets_error"
+    (a secrets file exists but is not valid TOML, e.g. a value without quotes) or "default"
+    (nothing set, DEFAULT_UA is used)."""
+    ua = str(os.environ.get("SEC_USER_AGENT") or "").strip()
+    if ua:
+        return ua, "env"
+    try:
+        import streamlit as st
+        ua = str(st.secrets.get("SEC_USER_AGENT") or "").strip()  # type: ignore[attr-defined]
+    except Exception as e:  # no secrets file at all (no cause), or a file that failed to parse (cause set)
+        return None, "secrets_error" if e.__cause__ is not None else "default"
+    return (ua, "secrets") if ua else (None, "default")
+
+
 def user_agent() -> str:
-    ua = os.environ.get("SEC_USER_AGENT")
-    if not ua:
-        try:
-            import streamlit as st
-            ua = st.secrets.get("SEC_USER_AGENT")  # type: ignore[attr-defined]
-        except Exception:
-            ua = None
-    return ua or DEFAULT_UA
+    return _configured_user_agent()[0] or DEFAULT_UA
+
+
+def user_agent_source() -> str:
+    """Where the SEC User-Agent comes from, never the value itself, so the app can show it to anyone."""
+    return _configured_user_agent()[1]
 
 
 def _get(url: str, timeout: float = 20.0) -> dict:

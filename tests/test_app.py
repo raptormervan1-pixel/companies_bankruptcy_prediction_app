@@ -77,6 +77,21 @@ def test_app_starts_and_shows_every_tab():
     assert not at.error
 
 
+@pytest.mark.parametrize("secret, shown", [(None, "tanımlı değil"),
+                                            ("Test Lab test@example.edu", "tanımlı (Streamlit secrets)")])
+def test_model_tab_tells_whether_the_sec_contact_is_set(monkeypatch, secret, shown):
+    monkeypatch.delenv("SEC_USER_AGENT", raising=False)
+    at = AppTest.from_file(APP, default_timeout=180)
+    if secret:
+        at.secrets["SEC_USER_AGENT"] = secret
+    at.run()
+    no_exception(at)
+    captions = " ".join(c.value for c in at.caption)
+    assert shown in captions
+    page = captions + " ".join(m.value for m in at.markdown)
+    assert "test@example.edu" not in page  # the value itself is never shown
+
+
 @pytest.mark.parametrize("name, good", [("Sağlıklı şirket örneği", True), ("Sıkıntılı şirket örneği", False)])
 def test_manual_entry_matches_the_model(name, good):
     at = run_manual_example(name)

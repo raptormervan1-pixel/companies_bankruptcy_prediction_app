@@ -32,7 +32,7 @@ python rationality_check.py # şok testleri: tahmin finansal mantıkla aynı yö
 python overfit_check.py     # veri sızıntısı ve aşırı öğrenme denetimi
 python recent_test.py       # 2025-2026 iflasları (SEC'teki tüm 8-K iflas bildirimleri)
 python full_evaluation.py   # tüm performans metrikleri, anlamlılık testleri, alt gruplar, hız
-python -m pytest -q         # 63 test: birim, arayüz (Streamlit AppTest), sağlamlık
+python -m pytest -q         # 66 test: birim, arayüz (Streamlit AppTest), sağlamlık
 ```
 
 ### SEC EDGAR erişimi

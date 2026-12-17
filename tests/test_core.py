@@ -256,3 +256,27 @@ def test_missing_revenue_tag_does_not_block_the_analysis():
     fy2 = sec.extract_fiscal_years({"facts": {"us-gaap": {**base, **dur("GrossProfit", 10e6),
                                                           **dur("CostOfRevenue", 30e6)}}}, 1)[0]
     assert fy2.values["X16"] == pytest.approx(40.0)
+
+
+def test_sec_contact_source_is_reported_without_the_value(monkeypatch):
+    import streamlit as st
+
+    class NoSecretsFile:  # Streamlit raises without a cause when there is no secrets file
+        def get(self, key, default=None):
+            raise RuntimeError("no secrets file")
+
+    class BrokenSecretsFile:  # ...and with the TOML error as the cause when the file does not parse
+        def get(self, key, default=None):
+            raise RuntimeError("could not parse") from ValueError("value without quotes")
+
+    monkeypatch.delenv("SEC_USER_AGENT", raising=False)
+    monkeypatch.setattr(st, "secrets", NoSecretsFile())
+    assert sec.user_agent_source() == "default" and sec.user_agent() == sec.DEFAULT_UA
+    monkeypatch.setattr(st, "secrets", BrokenSecretsFile())
+    assert sec.user_agent_source() == "secrets_error" and sec.user_agent() == sec.DEFAULT_UA
+    monkeypatch.setattr(st, "secrets", {"SEC_USER_AGENT": "   "})
+    assert sec.user_agent_source() == "default"
+    monkeypatch.setattr(st, "secrets", {"SEC_USER_AGENT": " Uni Lab lab@uni.edu "})
+    assert sec.user_agent_source() == "secrets" and sec.user_agent() == "Uni Lab lab@uni.edu"
+    monkeypatch.setenv("SEC_USER_AGENT", "Env Lab env@uni.edu")  # the environment variable wins
+    assert sec.user_agent_source() == "env" and sec.user_agent() == "Env Lab env@uni.edu"
